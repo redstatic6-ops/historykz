@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage.kz | Музей Истории</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f1113;
+            --card-bg: #1a1d21;
+            --gold: #d4af37;
+            --gold-bright: #f1d592;
+            --text-light: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --border: 1px solid rgba(212, 175, 55, 0.2);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-light); overflow-x: hidden; }
+        
+        /* Скор-бар (Счетчик баллов) */
+        .score-panel {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: rgba(26, 29, 33, 0.9); border: var(--border);
+            padding: 10px 20px; border-radius: 50px; display: flex; align-items: center;
+            gap: 10px; box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        .score-val { color: var(--gold); font-weight: 700; font-size: 1.2rem; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+
+        header {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; background: radial-gradient(circle at center, rgba(15,17,19,0.5) 0%, var(--bg-color) 100%);
+        }
+
+        .header-title { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--gold); margin-bottom: 1rem; }
+
+        /* Кнопки и карточки */
+        .btn {
+            padding: 12px 30px; background: transparent; color: var(--gold); border: 1px solid var(--gold);
+            cursor: pointer; font-family: 'Montserrat', sans-serif; text-transform: uppercase; font-weight: 600;
+            text-decoration: none; display: inline-block; transition: var(--transition);
+        }
+        .btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 15px var(--gold); }
+
+        .section-card {
+            background: var(--card-bg); border: var(--border); padding: 3rem;
+            margin-bottom: 4rem; transition: var(--transition); border-radius: 4px;
+        }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+
+        /* Уровни сложности */
+        .difficulty-tag {
+            font-size: 0.7rem; padding: 4px 10px; border-radius: 3px;
+            text-transform: uppercase; margin-bottom: 10px; display: inline-block;
+        }
+        .diff-easy { background: #1b5e20; } .diff-medium { background: #e65100; } .diff-hard { background: #b71c1c; }
+
+        /* Опции квеста */
+        .options-grid { display: grid; gap: 10px; margin-top: 1rem; }
+        .option-btn {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px; color: var(--text-light); text-align: left; cursor: pointer; transition: 0.2s;
+        }
+        .option-btn:hover { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+        .option-btn.selected { border-color: var(--gold); background: rgba(212,175,55,0.2); }
+
+        .feedback { margin-top: 15px; padding: 10px; border-left: 2px solid var(--gold); display: none; background: rgba(212,175,55,0.05); }
+
+        footer { text-align: center; padding: 3rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <div class="score-panel">
+        <i class="fas fa-coins" style="color:var(--gold)"></i>
+        Баллы: <span class="score-val" id="totalScore">0</span>
+    </div>
+
+    <header>
+        <div data-aos="zoom-in">
+            <h1 class="header-title">ARCHIVE KZ</h1>
+            <p style="margin-bottom:2rem; color:var(--text-dim)">Золотой фонд истории Казахстана VI-XV вв.</p>
+            <a href="#explanation" class="btn">Зайти в архив</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="explanation" data-aos="fade-up">
+            <div class="section-card">
+                <h2>Путь Степи</h2>
+                <p>Средневековая история Казахстана охватывает период от первых <span style="color:var(--gold)">Тюркских каганатов</span> до мощного <span style="color:var(--gold)">Казахского ханства</span>. Это время формирования культуры, религии и государственности, закрепившее нашу идентичность в 1465 году.</p>
+                <div style="margin-top:2rem">
+                    <a href="#quiz" class="btn">Начать квесты</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2 data-aos="fade-right">Испытания истории</h2>
+
+            <div class="section-card" data-aos="fade-left">
+                <span class="difficulty-tag diff-easy">Простой • 10 баллов</span>
+                <h3>Вопрос 1: Основание</h3>
+                <p>В каком году султаны Керей и Жанибек основали Казахское ханство?</p>
+                <div class="options-grid" data-q="1">
+                    <button class="option-btn" data-val="1206">1206 год</button>
+                    <button class="option-btn" data-val="1465">1465 год</button>
+                    <button class="option-btn" data-val="1550">1550 год</button>
+                </div>
+                <button class="btn btn-check" onclick="checkQ(1, '1465', 10, this)" style="margin-top:1rem">Проверить</button>
+                <div class="feedback" id="f-1"></div>
+            </div>
+
+            <div class="section-card" data-aos="fade-right">
+                <span class="difficulty-tag diff-medium">Средний • 20 баллов</span>
+                <h3>Вопрос 2: Культура</h3>
+                <p>Какое средневековое государство на территории Казахстана первым объявило ислам официальной религией?</p>
+                <div class="options-grid" data-q="2">
+                    <button class="option-btn" data-val="oguz">Огузское государство</button>
+                    <button class="option-btn" data-val="karakhan">Караханиды</button>
+                    <button class="option-btn" data-val="tuerk">Тюркский каганат</button>
+                </div>
+                <button class="btn btn-check" onclick="checkQ(2, 'karakhan', 20, this)" style="margin-top:1rem">Проверить</button>
+                <div class="feedback" id="f-2"></div>
+            </div>
+
+            <div class="section-card" data-aos="fade-left">
+                <span class="difficulty-tag diff-hard">Сложный • 30 баллов</span>
+                <h3>Вопрос 3: Геополитика</h3>
+                <p>Как назывался основной торговый маршрут, соединявший города Отрар, Сайрам и Тараз с Европой и Китаем?</p>
+                <div class="options-grid" data-q="3">
+                    <button class="option-btn" data-val="vsh">Великий Шелковый Путь</button>
+                    <button class="option-btn" data-val="amber">Янтарный путь</button>
+                    <button class="option-btn" data-val="vsp">Великий Специевый Путь</button>
+                </div>
+                <button class="btn btn-check" onclick="checkQ(3, 'vsh', 30, this)" style="margin-top:1rem">Проверить</button>
+                <div class="feedback" id="f-3"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>© 2025 Digital History of Kazakhstan</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        let currentScore = 0;
+        let answeredQuestions = new Set();
+
+        // Выбор варианта
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Проверка ответа
+        function checkQ(id, correct, points, btnElement) {
+            if(answeredQuestions.has(id)) return;
+
+            const options = document.querySelector(`.options-grid[data-q="${id}"]`);
+            const selected = options.querySelector('.option-btn.selected');
+            const feedback = document.getElementById(`f-${id}`);
+
+            if(!selected) {
+                alert("Выберите вариант!");
+                return;
+            }
+
+            feedback.style.display = "block";
+            
+            if(selected.dataset.val === correct) {
+                currentScore += points;
+                document.getElementById('totalScore').innerText = currentScore;
+                feedback.innerHTML = `<span style="color:#4caf50">Верно! Начислено ${points} баллов.</span>`;
+                btnElement.disabled = true;
+                btnElement.style.opacity = "0.5";
+                answeredQuestions.add(id);
+            } else {
+                feedback.innerHTML = `<span style="color:#f44336">Неверно. Попробуйте еще раз!</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
